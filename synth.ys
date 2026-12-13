@@ -1,0 +1,6 @@
+# Generic Yosys synthesis check (technology-independent). For OpenROAD, replace
+# the last steps with your PDK flow (abc -liberty ..., dfflibmap -liberty ...).
+read_verilog -sv rtl/sqi_monitor.v rtl/adaptive_threshold.v rtl/rpeak_detector.v rtl/rr_interval_counter.v rtl/bpm_calculator.v rtl/ecg_sqi_top.v
+hierarchy -check -top ecg_sqi_top
+synth -flatten -top ecg_sqi_top
+stat
